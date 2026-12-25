@@ -37,6 +37,7 @@ Prerequisites:
 - Java (any JDK 11+) for the `.dict` compile step.
 
 ```
+pre-commit install # once per clone
 just test          # cargo test --workspace
 just lint          # fmt --check + clippy -D warnings
 just ci            # lint + test

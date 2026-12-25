@@ -12,8 +12,9 @@ components:
   editor: "2025.1"
   justfile: "2025.1"
   readme: "2025.1"
-  dead-code: "2025.1"
 
 deviations:
+  - component: dead-code
+    reason: "Unused dependencies were removed once; no tool checks for new ones."
   - component: coverage
     reason: "cargo-llvm-cov would add a second instrumented build to every CI run; tests run without a threshold."
