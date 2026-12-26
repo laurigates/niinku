@@ -3,6 +3,8 @@
 
 set positional-arguments
 
+# List recipes
+[private]
 default:
     @just --list
 
@@ -14,6 +16,11 @@ default:
 [group: "build"]
 build:
     cargo build --release --workspace
+
+# Remove Cargo build output; data/ is left alone.
+[group: "build"]
+clean:
+    cargo clean
 
 ##########
 # Quality
@@ -57,6 +64,7 @@ assemble *args:
 # top 50k tokens) into data/cached/. Pass FULL=1 for the much larger
 # fi_full.txt instead.
 [group: "pipeline"]
+[doc("Download a Finnish OpenSubtitles frequency list into data/cached/ (FULL=1 for the full list)")]
 download:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -99,6 +107,7 @@ compile: download-jar
 # tokenise, write data/cached/mastodon-fi.txt. INSTANCE / COUNT override
 # the defaults (mastodon.social / 1000 posts).
 [group: "pipeline"]
+[doc("Pull Finnish Mastodon posts into data/cached/mastodon-fi.txt (INSTANCE, COUNT)")]
 ingest-mastodon:
     #!/usr/bin/env bash
     set -euo pipefail
