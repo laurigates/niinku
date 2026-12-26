@@ -5,3 +5,12 @@
 *.dict
 /dist
 /tools/*.jar
+
+# Claude Code runtime state (managed by /configure:gitignore)
+.claude/worktrees/
+/worktrees/
+.claude/scheduled_tasks.lock
+.claude/settings.local.json
+
+# OS metadata (managed by /configure:gitignore)
+.DS_Store

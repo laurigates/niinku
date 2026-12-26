@@ -6,7 +6,7 @@
 //! HeliBoard's 0..=255 `f` scale, and emits a `.combined` wordlist body.
 //!
 //! Voikko-based morphological filtering and the dictionary header are
-//! intentionally not implemented yet — see Open questions in README.
+//! intentionally not implemented yet — see Open questions in docs/goals.md.
 
 use std::collections::{HashMap, HashSet};
 use std::io::{self, BufRead, Write};

@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "editorconfig.editorconfig",
+    "rust-lang.rust-analyzer",
+    "tamasfe.even-better-toml",
+    "github.vscode-github-actions",
+    "nefrob.vscode-just-syntax"
+  ]
+}
