@@ -56,7 +56,6 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y libvoikko-dev voikko-fi
-      - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - uses: extractions/setup-just@v2
       - name: set up JDK (for dicttool)
