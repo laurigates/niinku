@@ -49,17 +49,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
         with:
           ref: ${{ needs.release-please.outputs.tag_name }}
       - name: install libvoikko + Finnish dictionary
         run: |
           sudo apt-get update
           sudo apt-get install -y libvoikko-dev voikko-fi
-      - uses: Swatinem/rust-cache@v2
-      - uses: extractions/setup-just@v2
+      - uses: Swatinem/rust-cache@v2.9.3
+      - uses: extractions/setup-just@v2.0.0
       - name: set up JDK (for dicttool)
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v4.9.1
         with:
           distribution: temurin
           java-version: "17.0.21+9"
