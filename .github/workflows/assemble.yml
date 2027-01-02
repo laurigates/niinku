@@ -19,17 +19,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
       # The whole workspace links libvoikko at build time (crates/sources
       # build.rs), and the assemble step runs the Voikko kirjakieli filter.
       - name: install libvoikko + Finnish dictionary
         run: |
           sudo apt-get update
           sudo apt-get install -y libvoikko-dev voikko-fi
-      - uses: Swatinem/rust-cache@v2
-      - uses: extractions/setup-just@v2
+      - uses: Swatinem/rust-cache@v2.9.3
+      - uses: extractions/setup-just@v2.0.0
       - name: Restore cached frequency tables
-        uses: actions/cache@v4
+        uses: actions/cache@v4.3.0
         with:
           path: data/cached
           key: niinku-cached-${{ hashFiles('data/cached/**') }}
@@ -49,7 +49,7 @@ jobs:
           client-id: ${{ vars.RELEASE_PLEASE_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_PLEASE_PRIVATE_KEY }}
       - name: Open PR with regenerated wordlist
-        uses: peter-evans/create-pull-request@v6
+        uses: peter-evans/create-pull-request@v6.1.0
         with:
           token: ${{ steps.app-token.outputs.token }}
           branch: auto/regenerate-wordlist
