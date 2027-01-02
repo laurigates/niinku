@@ -75,4 +75,4 @@ alongside its built-in `main_fi` rather than replacing it.
 
 ## License
 
-MIT.
+[MIT](LICENSE)
